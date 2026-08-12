@@ -1,0 +1,68 @@
+@model Obligatorio_DWIA.Models.DTOs.DTOsEquipo.DTOAltaCamara
+@{
+    ViewData["Title"] = "Nueva cámara";
+}
+
+<h1>Nueva cámara</h1>
+
+<h4>Ingresá los datos de la cámara</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="text-danger">@ViewBag.Error</div>
+        }
+
+        @if (ViewBag.Exito != null)
+        {
+            <div class="text-success">@ViewBag.Exito</div>
+        }
+
+        <form asp-action="AltaCamara" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Marca" class="control-label"></label>
+                <input asp-for="Marca" class="form-control" />
+                <span asp-validation-for="Marca" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Modelo" class="control-label"></label>
+                <input asp-for="Modelo" class="form-control" />
+                <span asp-validation-for="Modelo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CantidadDisponible" class="control-label"></label>
+                <input asp-for="CantidadDisponible" class="form-control" />
+                <span asp-validation-for="CantidadDisponible" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <select asp-for="TipoSensor" class="form-control"
+                        asp-items="Html.GetEnumSelectList<Obligatorio_DWIA.Models.Enums.TipoSensor>()">
+                </select>
+            </div>
+            <div class="form-group">
+                <label asp-for="Resolucion" class="control-label"></label>
+                <input asp-for="Resolucion" class="form-control" />
+                <span asp-validation-for="Resolucion" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TamanoPixelMicras" class="control-label"></label>
+                <input asp-for="TamanoPixelMicras" class="form-control" />
+                <span asp-validation-for="TamanoPixelMicras" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Guardar cámara" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index" class="btn btn-secondary mt-3">Volver al listado</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

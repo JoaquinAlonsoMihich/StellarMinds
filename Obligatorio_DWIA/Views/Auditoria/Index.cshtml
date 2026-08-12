@@ -1,0 +1,129 @@
+@model IEnumerable<Obligatorio_DWIA.Models.DTOs.DTOsAuditoria.DTOListadoPrestamoAuditoria>
+
+@{
+    ViewData["Title"] = "Auditoría de préstamos";
+
+    int coordinadorId = 0;
+    var coordinadores = ViewBag.Coordinadores as IEnumerable<Obligatorio_DWIA.Models.DTOs.DTOsUsuario.DTOListadoUsuario>;
+
+    if (ViewBag.CoordinadorId != null)
+    {
+        coordinadorId = (int)ViewBag.CoordinadorId;
+    }
+}
+
+<h1>Auditoría de préstamos</h1>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.Error
+    </div>
+}
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-info">
+        @ViewBag.Mensaje
+    </div>
+}
+
+<div class="card mb-4">
+    <div class="card-header">
+        <h4>Filtro</h4>
+    </div>
+
+    <div class="card-body">
+        <form asp-action="Index" method="get">
+            <div class="form-group mb-3">
+                <label>Coordinador</label>
+
+                <select name="coordinadorId" class="form-control">
+                    <option value="0">Todos los coordinadores</option>
+
+                    @if (coordinadores != null)
+                    {
+                        foreach (var coordinador in coordinadores)
+                        {
+                            if (coordinador.Id == coordinadorId)
+                            {
+                                <option value="@coordinador.Id" selected>
+                                    @coordinador.NombreCompleto
+                                </option>
+                            }
+                            else
+                            {
+                                <option value="@coordinador.Id">
+                                    @coordinador.NombreCompleto
+                                </option>
+                            }
+                        }
+                    }
+                </select>
+
+                <small class="form-text text-muted">
+                    Seleccione un coordinador o deje la opción "Todos los coordinadores".
+                </small>
+            </div>
+
+            <input type="submit" value="Buscar" class="btn btn-primary" />
+
+            <a asp-controller="Home"
+                   asp-action="Index"
+                   class="btn btn-secondary">
+                Volver
+            </a>
+        </form>
+    </div>
+</div>
+
+@if (Model != null && Model.Any())
+{
+    <div class="card">
+        <div class="card-header">
+            <h4>Préstamos auditados</h4>
+        </div>
+
+        <div class="card-body">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Préstamo</th>
+                        <th>Coordinador</th>
+                        <th>Cantidad de acciones</th>
+                        <th>Última acción</th>
+                        <th>Fecha última acción</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.PrestamoId</td>
+                            <td>@item.NombreCoordinador</td>
+                            <td>@item.CantidadAcciones</td>
+                            <td>@item.UltimaAccion</td>
+                            <td>@item.FechaUltimaAccion.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>
+                                <a asp-action="DetallePrestamo"
+                                       asp-route-id="@item.PrestamoId"
+                                       class="btn btn-sm btn-primary">
+                                    Ver auditoría
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

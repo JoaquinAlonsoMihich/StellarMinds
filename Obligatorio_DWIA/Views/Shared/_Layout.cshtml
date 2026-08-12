@@ -1,0 +1,103 @@
+@{
+    string? rolLayout = Context.Session.GetString("rol");
+    string? usuarioLayout = Context.Session.GetString("nombreUsuario");
+    bool estaLogueado = !string.IsNullOrWhiteSpace(rolLayout);
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#17213a" />
+    <title>@ViewData["Title"] | StellarMinds</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Obligatorio_DWIA.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="app-header">
+        <nav class="navbar navbar-expand-lg app-navbar">
+            <div class="container app-navbar__inner">
+                <a class="navbar-brand app-brand" asp-area="" asp-controller="Home" asp-action="Index" aria-label="StellarMinds - Inicio">
+                    <span class="app-brand__mark" aria-hidden="true">
+                        <span class="app-brand__orbit"></span>
+                        <span class="app-brand__star"></span>
+                    </span>
+                    <span>
+                        <span class="app-brand__name">StellarMinds</span>
+                        <span class="app-brand__caption">Observatory Management</span>
+                    </span>
+                </a>
+
+                <button class="navbar-toggler app-navbar__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation"
+                        aria-controls="mainNavigation" aria-expanded="false" aria-label="Abrir navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavigation">
+                    <ul class="navbar-nav ms-auto align-items-lg-center app-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Inicio</a>
+                        </li>
+                        @if (estaLogueado)
+                        {
+                            <li class="nav-item d-lg-none app-nav__mobile-user">
+                                <span>@usuarioLayout</span>
+                                <small>@rolLayout</small>
+                            </li>
+                            <li class="nav-item d-lg-none">
+                                <form asp-controller="Login" asp-action="Logout" method="post">
+                                    <button type="submit" class="btn btn-outline-danger w-100">Cerrar sesión</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="btn btn-primary app-nav__login" asp-controller="Login" asp-action="Index">Ingresar</a>
+                            </li>
+                        }
+                    </ul>
+
+                    @if (estaLogueado)
+                    {
+                        <div class="app-user d-none d-lg-flex">
+                            <div class="app-user__avatar" aria-hidden="true">@(string.IsNullOrWhiteSpace(usuarioLayout) ? "U" : usuarioLayout.Substring(0, 1).ToUpper())</div>
+                            <div class="app-user__data">
+                                <strong>@usuarioLayout</strong>
+                                <span>@rolLayout</span>
+                            </div>
+                            <form asp-controller="Login" asp-action="Logout" method="post">
+                                <button type="submit" class="app-user__logout" title="Cerrar sesión" aria-label="Cerrar sesión">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M14 3h4a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-4"/></svg>
+                                </button>
+                            </form>
+                        </div>
+                    }
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main" class="app-main">
+        <div class="container">
+            @RenderBody()
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <div class="container app-footer__inner">
+            <span>StellarMinds</span>
+            <span class="app-footer__separator">·</span>
+            <span>Sistema de gestión de observatorio</span>
+            <span class="ms-lg-auto">2026</span>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,181 @@
+@model Obligatorio_DWIA.Models.DTOs.DTOsObservacion.DTOAltaObservacion
+
+@{
+    ViewData["Title"] = "Alta de observación";
+
+    var prestamos = ViewBag.Prestamos as IEnumerable<Obligatorio_DWIA.Models.DTOs.DTOsPrestamo.DTOListadoPrestamo>;
+    var objetosCelestes = ViewBag.ObjetosCelestes as IEnumerable<Obligatorio_DWIA.Models.DTOs.DTOsObjetoCeleste.DTOListadoObjetoCeleste>;
+    var evaluacion = ViewBag.Evaluacion as Obligatorio_DWIA.Models.DTOs.DTOsObservacion.DTOResultadoEvaluacionObservacion;
+
+    string fechaValor = "";
+
+    if (Model != null && Model.FechaObservacion != DateTime.MinValue)
+    {
+        fechaValor = Model.FechaObservacion.ToString("yyyy-MM-ddTHH:mm");
+    }
+}
+
+<h1>Alta de observación</h1>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.Error
+    </div>
+}
+
+@if (prestamos == null || !prestamos.Any())
+{
+    <div class="alert alert-warning">
+        No tiene préstamos en estado EN_PRESTAMO disponibles para registrar observaciones.
+    </div>
+}
+
+@if (objetosCelestes == null || !objetosCelestes.Any())
+{
+    <div class="alert alert-warning">
+        No hay objetos celestes cargados en el sistema.
+    </div>
+}
+
+<div class="card mb-4">
+    <div class="card-header">
+        <h4>Datos de la observación</h4>
+    </div>
+
+    <div class="card-body">
+        <form asp-action="Evaluar" method="post">
+            <input type="hidden" asp-for="UsuarioId" />
+
+            <div class="form-group mb-3">
+                <label>Préstamo</label>
+
+                <select asp-for="PrestamoId" class="form-control">
+                    <option value="0">Seleccione un préstamo</option>
+
+                    @if (prestamos != null)
+                    {
+                        foreach (var prestamo in prestamos)
+                        {
+                            if (Model != null && prestamo.Id == Model.PrestamoId)
+                            {
+                                <option value="@prestamo.Id" selected>
+                                    Préstamo @prestamo.Id - @prestamo.FechaInicio.ToString("dd/MM/yyyy") a @prestamo.FechaFin.ToString("dd/MM/yyyy") - @prestamo.Equipos
+                                </option>
+                            }
+                            else
+                            {
+                                <option value="@prestamo.Id">
+                                    Préstamo @prestamo.Id - @prestamo.FechaInicio.ToString("dd/MM/yyyy") a @prestamo.FechaFin.ToString("dd/MM/yyyy") - @prestamo.Equipos
+                                </option>
+                            }
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="form-group mb-3">
+                <label>Objeto celeste</label>
+
+                <select asp-for="ObjetoCelesteId" class="form-control">
+                    <option value="0">Seleccione un objeto celeste</option>
+
+                    @if (objetosCelestes != null)
+                    {
+                        foreach (var objeto in objetosCelestes)
+                        {
+                            if (Model != null && objeto.Id == Model.ObjetoCelesteId)
+                            {
+                                <option value="@objeto.Id" selected>
+                                    @objeto.Nombre - @objeto.Tipo - Magnitud @objeto.MagnitudAparente
+                                </option>
+                            }
+                            else
+                            {
+                                <option value="@objeto.Id">
+                                    @objeto.Nombre - @objeto.Tipo - Magnitud @objeto.MagnitudAparente
+                                </option>
+                            }
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="form-group mb-3">
+                <label>Fecha de observación</label>
+
+                <input asp-for="FechaObservacion"
+                       type="datetime-local"
+                       value="@fechaValor"
+                       class="form-control" />
+            </div>
+
+            <div class="alert alert-info">
+                Primero debe evaluar el equipo con Gemini. Luego podrá confirmar el registro de la observación.
+            </div>
+
+            <input type="submit"
+                   value="Evaluar equipo"
+                   class="btn btn-primary"
+            @(prestamos == null || !prestamos.Any() || objetosCelestes == null || !objetosCelestes.Any() ? "disabled" : "") />
+
+            <a asp-controller="Home"
+                   asp-action="Index"
+                   class="btn btn-secondary">
+                Volver
+            </a>
+        </form>
+    </div>
+</div>
+
+@if (evaluacion != null)
+{
+    string claseAlerta = "alert-info";
+
+    if (evaluacion.Indicador == "IDEAL")
+    {
+        claseAlerta = "alert-success";
+    }
+    else if (evaluacion.Indicador == "ADECUADO")
+    {
+        claseAlerta = "alert-warning";
+    }
+    else if (evaluacion.Indicador == "NO RECOMENDABLE" || evaluacion.Indicador == "NO_RECOMENDABLE")
+    {
+        claseAlerta = "alert-danger";
+    }
+
+    <div class="card">
+        <div class="card-header">
+            <h4>Resultado de evaluación</h4>
+        </div>
+
+        <div class="card-body">
+            <div class="alert @claseAlerta">
+                <p><strong>Indicador:</strong> @evaluacion.Indicador</p>
+
+                @if (string.IsNullOrWhiteSpace(evaluacion.Detalle))
+                {
+                    <p><strong>Detalle:</strong> Sin detalle. El equipo fue evaluado como ideal.</p>
+                }
+                else
+                {
+                    <p><strong>Detalle:</strong> @evaluacion.Detalle</p>
+                }
+            </div>
+
+            <form asp-action="Confirmar" method="post">
+                <input type="hidden" name="UsuarioId" value="@evaluacion.UsuarioId" />
+                <input type="hidden" name="PrestamoId" value="@evaluacion.PrestamoId" />
+                <input type="hidden" name="ObjetoCelesteId" value="@evaluacion.ObjetoCelesteId" />
+                <input type="hidden" name="FechaObservacion" value="@evaluacion.FechaObservacion.ToString("yyyy-MM-ddTHH:mm:ss")" />
+                <input type="hidden" name="Indicador" value="@evaluacion.Indicador" />
+                <input type="hidden" name="Detalle" value="@(evaluacion.Detalle ?? "")" />
+
+                <input type="submit"
+                       value="Confirmar observación"
+                       class="btn btn-success" />
+            </form>
+        </div>
+    </div>
+}

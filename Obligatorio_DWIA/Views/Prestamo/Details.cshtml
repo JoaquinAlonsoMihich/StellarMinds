@@ -1,0 +1,39 @@
+@model Obligatorio_DWIA.Models.DTOs.DTOsPrestamo.DTOListadoPrestamo
+
+@{
+    ViewData["Title"] = "Detalle del préstamo";
+}
+
+<h1>Detalle del préstamo</h1>
+
+@if (Model != null)
+{
+    <div class="card">
+        <div class="card-header">
+            <h4>Préstamo @Model.Id</h4>
+        </div>
+
+        <div class="card-body">
+            <p><strong>Socio:</strong> @Model.NombreSocio</p>
+            <p><strong>Fecha inicio:</strong> @Model.FechaInicio.ToShortDateString()</p>
+            <p><strong>Fecha fin:</strong> @Model.FechaFin.ToShortDateString()</p>
+            <p><strong>Estado:</strong> @Model.Estado</p>
+            <p><strong>Equipos:</strong> @Model.Equipos</p>
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <a asp-controller="Auditoria"
+               asp-action="DetallePrestamo"
+               asp-route-id="@Model.Id"
+               class="btn btn-secondary">
+            Volver a auditoría
+        </a>
+    </div>
+}
+else
+{
+    <div class="alert alert-info">
+        No se encontró información del préstamo.
+    </div>
+}

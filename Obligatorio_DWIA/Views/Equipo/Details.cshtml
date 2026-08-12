@@ -1,0 +1,81 @@
+@model Obligatorio_DWIA.Models.DTOs.DTOsEquipo.DTOListadoEquipo
+
+@{
+    ViewData["Title"] = "Detalles de equipo";
+
+    string accionEditar = "";
+
+    if (Model.TipoEquipo == "Telescopio")
+    {
+        accionEditar = "EditarTelescopio";
+    }
+    else if (Model.TipoEquipo == "Montura")
+    {
+        accionEditar = "EditarMontura";
+    }
+    else if (Model.TipoEquipo == "Camara")
+    {
+        accionEditar = "EditarCamara";
+    }
+    else if (Model.TipoEquipo == "Ocular")
+    {
+        accionEditar = "EditarOcular";
+    }
+}
+
+<h1>Detalles de equipo</h1>
+
+<div class="card">
+    <div class="card-header">
+        <h4>@Model.TipoEquipo</h4>
+    </div>
+
+    <div class="card-body">
+        <table class="table table-bordered table-striped">
+            <tbody>
+                <tr>
+                    <th>Id</th>
+                    <td>@Model.Id</td>
+                </tr>
+                <tr>
+                    <th>Tipo</th>
+                    <td>@Model.TipoEquipo</td>
+                </tr>
+                <tr>
+                    <th>Marca</th>
+                    <td>@Model.Marca</td>
+                </tr>
+                <tr>
+                    <th>Modelo</th>
+                    <td>@Model.Modelo</td>
+                </tr>
+                <tr>
+                    <th>Cantidad disponible</th>
+                    <td>@Model.CantidadDisponible</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div>
+            @if (!string.IsNullOrEmpty(accionEditar))
+            {
+                <a asp-action="@accionEditar"
+                       asp-route-id="@Model.Id"
+                       class="btn btn-warning">
+                    Editar
+                </a>
+            }
+
+            <a asp-action="Baja"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-danger">
+                Eliminar
+            </a>
+
+            <a asp-action="Index"
+                   class="btn btn-secondary">
+                Volver al listado
+            </a>
+        </div>
+    </div>
+</div>

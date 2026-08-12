@@ -1,0 +1,257 @@
+@{
+    ViewData["Title"] = "Inicio";
+
+    // Se obtiene el rol guardado en sesión.
+    string rol = Context.Session.GetString("rol");
+
+    // Se normaliza el rol para comparar siempre igual.
+    if (!string.IsNullOrEmpty(rol))
+    {
+        rol = rol.Trim().ToUpper();
+    }
+
+    // Se obtiene el nombre de usuario guardado en sesión.
+    string nombreUsuario = Context.Session.GetString("nombreUsuario");
+}
+
+<section class="dashboard-hero">
+    <div>
+        <div class="dashboard-hero__eyebrow">Panel de gestión</div>
+        <h1>StellarMinds</h1>
+        <p>Administrá las operaciones del observatorio desde un único espacio, de acuerdo con las funcionalidades habilitadas para tu rol.</p>
+    </div>
+    <div class="dashboard-hero__graphic" aria-hidden="true">
+        <span class="dashboard-hero__orbit"></span>
+        <span class="dashboard-hero__planet"></span>
+    </div>
+</section>
+
+@if (TempData["Exito"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Exito"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+@if (string.IsNullOrEmpty(rol))
+{
+    <div class="alert alert-warning">
+        Debe iniciar sesión para acceder a las funcionalidades del sistema.
+    </div>
+
+    <a asp-controller="Login"
+           asp-action="Index"
+           class="btn btn-primary">
+        Iniciar sesión
+    </a>
+}
+else
+{
+    <div class="dashboard-section-title">Funcionalidades disponibles</div>
+    <div class="row g-3">
+
+        @if (rol == "ADMINISTRADOR")
+        {
+            <div class="col-md-6 col-xl-4">
+                <div class="card feature-card">
+                    <div class="card-body">
+                        <div class="feature-card__top">
+                            <span class="feature-card__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+                            </span>
+                        </div>
+                        <h5>Alta de usuarios</h5>
+                        <p>Creá administradores, coordinadores y socios con sus datos de acceso y perfil.</p>
+
+                        <a asp-controller="Usuario"
+                               asp-action="Alta"
+                               class="btn btn-primary">
+                            Crear usuario
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-xl-4">
+                <div class="card feature-card">
+                    <div class="card-body">
+                        <div class="feature-card__top">
+                            <span class="feature-card__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+                            </span>
+                        </div>
+                        <h5>Gestión de equipos</h5>
+                        <p>Administrá telescopios, monturas, cámaras y oculares disponibles en el observatorio.</p>
+
+                        <a asp-controller="Equipo"
+                               asp-action="Index"
+                               class="btn btn-primary">
+                            Ver equipos
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (rol == "COORDINADOR")
+        {
+            <div class="col-md-6 col-xl-4">
+                <div class="card feature-card">
+                    <div class="card-body">
+                        <div class="feature-card__top">
+                            <span class="feature-card__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+                            </span>
+                        </div>
+                        <h5>Alta de préstamo</h5>
+                        <p>Registrá préstamos de equipamiento, asignando socio, coordinador y equipos disponibles.</p>
+
+                        <a asp-controller="Prestamo"
+                               asp-action="Alta"
+                               class="btn btn-primary">
+                            Préstamo de equipos
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-xl-4">
+                <div class="card feature-card">
+                    <div class="card-body">
+                        <div class="feature-card__top">
+                            <span class="feature-card__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+                            </span>
+                        </div>
+                        <h5>Devolución de préstamo</h5>
+                        <p>Procesá devoluciones y actualizá el estado del equipamiento prestado.</p>
+
+                        <a asp-controller="Prestamo"
+                               asp-action="Devolucion"
+                               class="btn btn-primary">
+                            Devolución
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (rol == "SOCIO")
+        {
+            <div class="col-md-6 col-xl-4">
+                <div class="card feature-card">
+                    <div class="card-body">
+                        <div class="feature-card__top">
+                            <span class="feature-card__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+                            </span>
+                        </div>
+                        <h5>Alta de observación</h5>
+                        <p>Registrá observaciones astronómicas y evaluá su configuración con asistencia de Gemini.</p>
+
+                        <a asp-controller="Observacion"
+                               asp-action="Alta"
+                               class="btn btn-primary">
+                            Registrar observación
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="col-md-6 col-xl-4">
+                <div class="card feature-card">
+                    <div class="card-body">
+                        <div class="feature-card__top">
+                            <span class="feature-card__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+                            </span>
+                        </div>
+                        <h5>Mis préstamos por mes</h5>
+                        <p>Consultá tu historial de préstamos y filtralo por mes y año.</p>
+
+                        <a asp-controller="Prestamo"
+                               asp-action="ListadoPorMes"
+                               class="btn btn-primary">
+                            Ver préstamos
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (rol == "ADMINISTRADOR" || rol == "COORDINADOR")
+        {
+            <div class="col-md-6 col-xl-4">
+                <div class="card feature-card">
+                    <div class="card-body">
+                        <div class="feature-card__top">
+                            <span class="feature-card__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+                            </span>
+                        </div>
+                        <h5>Socios por telescopio</h5>
+                        <p>Consultá qué socios utilizaron un telescopio determinado a través del historial de préstamos.</p>
+
+                        <a asp-controller="Prestamo"
+                               asp-action="SociosPorTelescopio"
+                               class="btn btn-primary">
+                            Ver socios
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (rol == "ADMINISTRADOR")
+        {
+            <div class="col-md-6 col-xl-4">
+                <div class="card feature-card">
+                    <div class="card-body">
+                        <div class="feature-card__top">
+                            <span class="feature-card__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+                            </span>
+                        </div>
+                        <h5>Auditoría de préstamos</h5>
+                        <p>Revisá el historial de cambios y movimientos asociados a los préstamos.</p>
+
+                        <a asp-controller="Auditoria"
+                               asp-action="Index"
+                               class="btn btn-primary">
+                            Ver auditoría
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <div class="col-md-6 col-xl-4">
+            <div class="card feature-card">
+                <div class="card-body">
+                    <div class="feature-card__top">
+                            <span class="feature-card__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+                            </span>
+                        </div>
+                        <h5>Ranking de objetos celestes observados</h5>
+                        <p>Visualizá los objetos celestes más observados a partir de los registros del sistema.</p>
+
+                    <a asp-controller="ObjetoCeleste"
+                           asp-action="Ranking"
+                           class="btn btn-primary">
+                        Ver ranking
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+}

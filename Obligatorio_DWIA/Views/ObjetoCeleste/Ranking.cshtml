@@ -1,0 +1,67 @@
+@model IEnumerable<Obligatorio_DWIA.Models.DTOs.DTOsObjetoCeleste.DTORankingObjetoCeleste>
+
+@{
+    ViewData["Title"] = "Ranking de objetos celestes";
+}
+
+<h1>Ranking de objetos celestes</h1>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.Error
+    </div>
+}
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-info">
+        @ViewBag.Mensaje
+    </div>
+}
+
+@if (Model != null && Model.Any())
+{
+    <div class="card">
+        <div class="card-header">
+            <h4>Objetos celestes observados</h4>
+        </div>
+
+        <div class="card-body">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Tipo</th>
+                        <th>Cantidad de observaciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var objeto in Model)
+                    {
+                        <tr>
+                            <td>@objeto.Nombre</td>
+                            <td>@objeto.Tipo</td>
+                            <td>@objeto.CantidadObservaciones</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <a asp-controller="Home"
+                   asp-action="Index"
+                   class="btn btn-secondary">
+                Volver
+            </a>
+        </div>
+    </div>
+}
+else
+{
+    <a asp-controller="Home"
+           asp-action="Index"
+           class="btn btn-secondary">
+        Volver
+    </a>
+}

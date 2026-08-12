@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="Backend/API/API.csproj" />
+  <Project Path="Backend/CasosDeUso/CasosDeUso.csproj" />
+  <Project Path="Backend/ExcepcionesPropias/ExcepcionesPropias.csproj" />
+  <Project Path="Backend/LogicaAccesoDatos/LogicaAccesoDatos.csproj" />
+  <Project Path="Backend/LogicaAplicacion/LogicaAplicacion.csproj" />
+  <Project Path="Backend/LogicaNegocio/LogicaNegocio.csproj" />
+  <Project Path="Obligatorio_DWIA/Obligatorio_DWIA.csproj" />
+</Solution>

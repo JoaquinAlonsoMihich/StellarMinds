@@ -1,0 +1,133 @@
+@{
+    ViewData["Title"] = "Devolución de préstamo";
+
+    var socios = ViewBag.Socios as IEnumerable<Obligatorio_DWIA.Models.DTOs.DTOsUsuario.DTOListadoUsuario>;
+    var prestamos = ViewBag.Prestamos as IEnumerable<Obligatorio_DWIA.Models.DTOs.DTOsPrestamo.DTOListadoPrestamo>;
+    int usuarioId = 0;
+
+    if (ViewBag.UsuarioId != null)
+    {
+        usuarioId = (int)ViewBag.UsuarioId;
+    }
+}
+
+<h1>Devolución de préstamo</h1>
+
+@if (TempData["Exito"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Exito"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.Error
+    </div>
+}
+
+<div class="card mb-4">
+    <div class="card-header">
+        <h4>Seleccionar socio</h4>
+    </div>
+
+    <div class="card-body">
+        <form asp-action="Devolucion" method="get">
+            <div class="form-group mb-3">
+                <label class="control-label">Socio</label>
+
+                <select name="usuarioId" class="form-control">
+                    <option value="0">Seleccione un socio</option>
+
+                    @if (socios != null)
+                    {
+                        foreach (var socio in socios)
+                        {
+                            if (usuarioId == socio.Id)
+                            {
+                                <option value="@socio.Id" selected>
+                                    @socio.NombreCompleto - @socio.Email
+                                </option>
+                            }
+                            else
+                            {
+                                <option value="@socio.Id">
+                                    @socio.NombreCompleto - @socio.Email
+                                </option>
+                            }
+                        }
+                    }
+                </select>
+            </div>
+
+            <input type="submit" value="Buscar préstamos" class="btn btn-primary" />
+            <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Volver</a>
+        </form>
+    </div>
+</div>
+
+@if (usuarioId > 0)
+{
+    <div class="card">
+        <div class="card-header">
+            <h4>Préstamos en préstamo</h4>
+        </div>
+
+        <div class="card-body">
+            @if (prestamos == null || !prestamos.Any())
+            {
+                <div class="alert alert-info">
+                    El socio seleccionado no tiene préstamos en curso.
+                </div>
+            }
+            else
+            {
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Socio</th>
+                            <th>Fecha inicio</th>
+                            <th>Fecha fin</th>
+                            <th>Estado</th>
+                            <th>Equipos</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var prestamo in prestamos)
+                        {
+                            <tr>
+                                <td>@prestamo.Id</td>
+                                <td>@prestamo.NombreSocio</td>
+                                <td>@prestamo.FechaInicio.ToShortDateString()</td>
+                                <td>@prestamo.FechaFin.ToShortDateString()</td>
+                                <td>@prestamo.Estado</td>
+                                <td>@prestamo.Equipos</td>
+                                <td>
+                                    <form asp-action="Devolver" method="post">
+                                        <input type="hidden" name="id" value="@prestamo.Id" />
+                                        <input type="hidden" name="usuarioId" value="@usuarioId" />
+
+                                        <input type="submit"
+                                               value="Devolver"
+                                               class="btn btn-success btn-sm" />
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+}

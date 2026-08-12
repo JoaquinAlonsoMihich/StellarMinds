@@ -1,0 +1,72 @@
+@model Obligatorio_DWIA.Models.DTOs.DTOsEquipo.DTOEditarTelescopio
+
+@{
+    ViewData["Title"] = "Editar telescopio";
+}
+
+<h1>Editar telescopio</h1>
+
+<h4>Actualizá los datos del telescopio</h4>
+<hr />
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="EditarTelescopio" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Id" class="control-label"></label>
+                <input asp-for="Id" class="form-control" />
+                <span asp-validation-for="Id" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Marca" class="control-label"></label>
+                <input asp-for="Marca" class="form-control" />
+                <span asp-validation-for="Marca" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Modelo" class="control-label"></label>
+                <input asp-for="Modelo" class="form-control" />
+                <span asp-validation-for="Modelo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CantidadDisponible" class="control-label"></label>
+                <input asp-for="CantidadDisponible" class="form-control" />
+                <span asp-validation-for="CantidadDisponible" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AperturaMm" class="control-label"></label>
+                <input asp-for="AperturaMm" class="form-control" />
+                <span asp-validation-for="AperturaMm" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RelacionFocal" class="control-label"></label>
+                <input asp-for="RelacionFocal" class="form-control" />
+                <span asp-validation-for="RelacionFocal" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DistanciaFocalMm" class="control-label"></label>
+                <input asp-for="DistanciaFocalMm" class="form-control" />
+                <span asp-validation-for="DistanciaFocalMm" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="PesoKg" class="control-label"></label>
+                <input asp-for="PesoKg" class="form-control" />
+                <span asp-validation-for="PesoKg" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Guardar cambios" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index" class="btn btn-secondary mt-3">Volver al listado</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

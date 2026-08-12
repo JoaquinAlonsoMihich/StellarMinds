@@ -1,0 +1,62 @@
+@model Obligatorio_DWIA.Models.DTOs.DTOsEquipo.DTOAltaMontura
+
+@{
+    ViewData["Title"] = "Nueva montura";
+}
+
+<h1>Nueva montura</h1>
+
+<h4>Ingresá los datos de la montura</h4>
+<hr />
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="AltaMontura" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Marca" class="control-label"></label>
+                <input asp-for="Marca" class="form-control" />
+                <span asp-validation-for="Marca" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Modelo" class="control-label"></label>
+                <input asp-for="Modelo" class="form-control" />
+                <span asp-validation-for="Modelo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CantidadDisponible" class="control-label"></label>
+                <input asp-for="CantidadDisponible" class="form-control" />
+                <span asp-validation-for="CantidadDisponible" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TipoMontura" class="control-label"></label>
+                <input asp-for="TipoMontura" class="form-control" />
+                <span asp-validation-for="TipoMontura" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CargaUtilKg" class="control-label"></label>
+                <input asp-for="CargaUtilKg" class="form-control" />
+                <span asp-validation-for="CargaUtilKg" class="text-danger"></span>
+            </div>
+            <div class="form-group form-check">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="EsComputarizada" /> @Html.DisplayNameFor(model => model.EsComputarizada)
+                </label>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Guardar montura" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index" class="btn btn-secondary mt-3">Volver al listado</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

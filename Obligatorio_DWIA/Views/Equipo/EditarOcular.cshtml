@@ -1,0 +1,62 @@
+@model Obligatorio_DWIA.Models.DTOs.DTOsEquipo.DTOEditarOcular
+
+@{
+    ViewData["Title"] = "Editar ocular";
+}
+
+<h1>Editar ocular</h1>
+
+<h4>Actualizá los datos del ocular</h4>
+<hr />
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="EditarOcular" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Id" class="control-label"></label>
+                <input asp-for="Id" class="form-control" />
+                <span asp-validation-for="Id" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Marca" class="control-label"></label>
+                <input asp-for="Marca" class="form-control" />
+                <span asp-validation-for="Marca" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Modelo" class="control-label"></label>
+                <input asp-for="Modelo" class="form-control" />
+                <span asp-validation-for="Modelo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CantidadDisponible" class="control-label"></label>
+                <input asp-for="CantidadDisponible" class="form-control" />
+                <span asp-validation-for="CantidadDisponible" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DiametroMm" class="control-label"></label>
+                <input asp-for="DiametroMm" class="form-control" />
+                <span asp-validation-for="DiametroMm" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CampoVisionGrados" class="control-label"></label>
+                <input asp-for="CampoVisionGrados" class="form-control" />
+                <span asp-validation-for="CampoVisionGrados" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Guardar cambios" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index" class="btn btn-secondary mt-3">Volver al listado</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

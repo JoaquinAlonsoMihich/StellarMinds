@@ -1,0 +1,115 @@
+@model IEnumerable<Obligatorio_DWIA.Models.DTOs.DTOsEquipo.DTOListadoEquipo>
+
+@{
+    ViewData["Title"] = "Equipos";
+}
+
+<h1>Equipos</h1>
+
+@if (TempData["Exito"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Exito"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.Error
+    </div>
+}
+
+<p>
+    <a asp-action="AltaTelescopio" class="btn btn-primary">Nuevo Telescopio</a>
+    <a asp-action="AltaMontura" class="btn btn-primary">Nueva Montura</a>
+    <a asp-action="AltaCamara" class="btn btn-primary">Nueva Cámara</a>
+    <a asp-action="AltaOcular" class="btn btn-primary">Nuevo Ocular</a>
+</p>
+
+@if (ViewBag.Error == null && (Model == null || !Model.Any()))
+{
+    <div class="alert alert-info">
+        No hay equipos registrados.
+    </div>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Tipo</th>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>Cantidad Disponible</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.TipoEquipo</td>
+                    <td>@item.Marca</td>
+                    <td>@item.Modelo</td>
+                    <td>@item.CantidadDisponible</td>
+
+                    <td>
+                        @if (item.TipoEquipo == "Telescopio")
+                        {
+                            <a asp-action="EditarTelescopio"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-warning btn-sm">
+                                Editar
+                            </a>
+                        }
+                        else if (item.TipoEquipo == "Montura")
+                        {
+                            <a asp-action="EditarMontura"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-warning btn-sm">
+                                Editar
+                            </a>
+                        }
+                        else if (item.TipoEquipo == "Camara")
+                        {
+                            <a asp-action="EditarCamara"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-warning btn-sm">
+                                Editar
+                            </a>
+                        }
+                        else if (item.TipoEquipo == "Ocular")
+                        {
+                            <a asp-action="EditarOcular"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-warning btn-sm">
+                                Editar
+                            </a>
+                        }
+
+                        <a asp-action="Details"
+                               asp-route-id="@item.Id"
+                               class="btn btn-info btn-sm">
+                            Detalles
+                        </a>
+
+                        <a asp-action="Baja"
+                               asp-route-id="@item.Id"
+                               class="btn btn-danger btn-sm">
+                            Eliminar
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,189 @@
+@model Obligatorio_DWIA.Models.DTOs.DTOsPrestamo.DTOAltaPrestamo
+
+@{
+    ViewData["Title"] = "Alta de préstamo";
+
+    var socios = ViewBag.Socios as IEnumerable<Obligatorio_DWIA.Models.DTOs.DTOsUsuario.DTOListadoUsuario>;
+    var telescopios = ViewBag.Telescopios as IEnumerable<Obligatorio_DWIA.Models.DTOs.DTOsEquipo.DTOListadoEquipo>;
+    var monturas = ViewBag.Monturas as IEnumerable<Obligatorio_DWIA.Models.DTOs.DTOsEquipo.DTOListadoEquipo>;
+    var camaras = ViewBag.Camaras as IEnumerable<Obligatorio_DWIA.Models.DTOs.DTOsEquipo.DTOListadoEquipo>;
+    var oculares = ViewBag.Oculares as IEnumerable<Obligatorio_DWIA.Models.DTOs.DTOsEquipo.DTOListadoEquipo>;
+    var urlEquipo = ViewBag.UrlEquipo as string;
+}
+
+<h1>Alta de préstamo</h1>
+
+@if (TempData["Exito"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Exito"]
+    </div>
+}
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.Error
+    </div>
+}
+
+<div class="card">
+    <div class="card-header">
+        <h4>Datos del préstamo</h4>
+    </div>
+
+    <div class="card-body">
+        <form asp-action="Alta" method="post">
+
+            <div class="form-group mb-3">
+                <label asp-for="UsuarioId" class="control-label">Socio</label>
+                <select asp-for="UsuarioId" class="form-control">
+                    <option value="0">Seleccione un socio</option>
+
+                    @if (socios != null)
+                    {
+                        foreach (var socio in socios)
+                        {
+                            <option value="@socio.Id">
+                                @socio.NombreCompleto - @socio.Email
+                            </option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="FechaInicio" class="control-label">Fecha de inicio</label>
+                <input asp-for="FechaInicio" type="date" class="form-control" />
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="FechaFin" class="control-label">Fecha de fin</label>
+                <input asp-for="FechaFin" type="date" class="form-control" />
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="control-label">Telescopio</label>
+                <select name="telescopioId" class="form-control" onchange="verificarDisponibilidad()">
+                    <option value="0">Seleccione un telescopio</option>
+
+                    @if (telescopios != null)
+                    {
+                        foreach (var telescopio in telescopios)
+                        {
+                            <option value="@telescopio.Id">
+                                @telescopio.Marca - @telescopio.Modelo
+                            </option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="control-label">Montura</label>
+                <select name="monturaId" class="form-control" onchange="verificarDisponibilidad()">
+                    <option value="0">Seleccione una montura</option>
+
+                    @if (monturas != null)
+                    {
+                        foreach (var montura in monturas)
+                        {
+                            <option value="@montura.Id">
+                                @montura.Marca - @montura.Modelo
+                            </option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="control-label">Cámara</label>
+                <select name="camaraId" class="form-control" onchange="verificarDisponibilidad()">
+                    <option value="">Sin cámara</option>
+
+                    @if (camaras != null)
+                    {
+                        foreach (var camara in camaras)
+                        {
+                            <option value="@camara.Id">
+                                @camara.Marca - @camara.Modelo
+                            </option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="form-group mb-3">
+                <label class="control-label">Ocular</label>
+                <select name="ocularId" class="form-control" onchange="verificarDisponibilidad()">
+                    <option value="">Sin ocular</option>
+
+                    @if (oculares != null)
+                    {
+                        foreach (var ocular in oculares)
+                        {
+                            <option value="@ocular.Id">
+                                @ocular.Marca - @ocular.Modelo
+                            </option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <div id="mensajeDisponibilidad" class="alert alert-warning" style="display:none;"></div>
+
+            <div class="form-group">
+                <input id="btnCrearPrestamo" type="submit" value="Crear préstamo" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    async function verificarDisponibilidad() {
+
+        let mensaje = document.getElementById("mensajeDisponibilidad");
+        let boton = document.getElementById("btnCrearPrestamo");
+        let urlBase = "@urlEquipo";
+        let telescopioId = document.getElementsByName("telescopioId")[0].value;
+        let monturaId = document.getElementsByName("monturaId")[0].value;
+        let camaraId = document.getElementsByName("camaraId")[0].value;
+        let ocularId = document.getElementsByName("ocularId")[0].value;
+        let ids = [telescopioId, monturaId, camaraId, ocularId];
+
+        // Recorro equipos seleccionados
+        for (let i = 0; i < ids.length; i++) {
+            let idEquipo = ids[i];
+
+            // No equipo, no consulto
+            if (idEquipo == "" || idEquipo == "0") {
+                continue;
+            }
+
+            // Llamada api
+            let respuesta = await fetch(urlBase + "/" + idEquipo + "/disponibilidad");
+
+            if (!respuesta.ok) {
+                mensaje.innerText = "No se pudo consultar la disponibilidad de uno de los equipos.";
+                mensaje.style.display = "block";
+                boton.disabled = true;
+                return;
+            }
+
+            let disponible = await respuesta.json();
+
+            // No disp, bloqueo form
+            if (disponible == false) {
+                mensaje.innerText = "Uno de los equipos seleccionados no tiene disponibilidad.";
+                mensaje.style.display = "block";
+                boton.disabled = true;
+                return;
+            }
+        }
+
+        // Si hay de todos, habilito boton
+        mensaje.innerText = "";
+        mensaje.style.display = "none";
+        boton.disabled = false;
+    }
+</script>

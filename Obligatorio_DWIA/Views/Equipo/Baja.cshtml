@@ -1,0 +1,38 @@
+@model Obligatorio_DWIA.Models.DTOs.DTOsEquipo.DTOListadoEquipo
+
+@{
+    ViewData["Title"] = "Baja de equipo";
+}
+
+<h1>Baja de equipo</h1>
+
+<h3>¿Está seguro que desea eliminar este equipo?</h3>
+
+<div>
+    <h4>@Model.TipoEquipo</h4>
+    <hr />
+
+    <dl class="row">
+        <dt class="col-sm-2">Id</dt>
+        <dd class="col-sm-10">@Model.Id</dd>
+
+        <dt class="col-sm-2">Marca</dt>
+        <dd class="col-sm-10">@Model.Marca</dd>
+
+        <dt class="col-sm-2">Modelo</dt>
+        <dd class="col-sm-10">@Model.Modelo</dd>
+
+        <dt class="col-sm-2">Cantidad disponible</dt>
+        <dd class="col-sm-10">@Model.CantidadDisponible</dd>
+
+        <dt class="col-sm-2">Tipo</dt>
+        <dd class="col-sm-10">@Model.TipoEquipo</dd>
+    </dl>
+
+    <form asp-action="Baja" method="post">
+        <input type="hidden" name="id" value="@Model.Id" />
+
+        <input type="submit" value="Eliminar" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-secondary">Volver</a>
+    </form>
+</div>

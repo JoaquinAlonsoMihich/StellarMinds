@@ -1,0 +1,73 @@
+@model IEnumerable<Obligatorio_DWIA.Models.DTOs.DTOsAuditoria.DTODetalleAuditoria>
+
+@{
+    ViewData["Title"] = "Detalle de auditoría";
+
+    int prestamoId = 0;
+
+    if (ViewBag.PrestamoId != null)
+    {
+        prestamoId = (int)ViewBag.PrestamoId;
+    }
+}
+
+<h1>Detalle de auditoría del préstamo @prestamoId</h1>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.Error
+    </div>
+}
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-info">
+        @ViewBag.Mensaje
+    </div>
+}
+
+<div class="mb-3">
+    <a asp-action="Index" class="btn btn-secondary">
+        Volver al listado
+    </a>
+
+    <a asp-controller="Prestamo"
+           asp-action="Details"
+           asp-route-id="@prestamoId"
+           class="btn btn-primary">
+        Ver detalle del préstamo
+    </a>
+</div>
+
+@if (Model != null && Model.Any())
+{
+    <div class="card">
+        <div class="card-header">
+            <h4>Acciones auditadas</h4>
+        </div>
+
+        <div class="card-body">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Usuario coordinador</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var auditoria in Model)
+                    {
+                        <tr>
+                            <td>@auditoria.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>@auditoria.NombreUsuario</td>
+                            <td>@auditoria.Accion</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

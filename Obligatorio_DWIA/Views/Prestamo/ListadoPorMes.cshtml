@@ -1,0 +1,113 @@
+@model IEnumerable<Obligatorio_DWIA.Models.DTOs.DTOsPrestamo.DTOListadoPrestamoSocio>
+
+@{
+    ViewData["Title"] = "Préstamos por mes";
+
+    int mes = 0;
+    int anio = 0;
+
+    if (ViewBag.Mes != null)
+    {
+        mes = (int)ViewBag.Mes;
+    }
+
+    if (ViewBag.Anio != null)
+    {
+        anio = (int)ViewBag.Anio;
+    }
+}
+
+<h1>Listado de préstamos por mes</h1>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.Error
+    </div>
+}
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-info">
+        @ViewBag.Mensaje
+    </div>
+}
+
+<div class="card mb-4">
+    <div class="card-header">
+        <h4>Filtro</h4>
+    </div>
+
+    <div class="card-body">
+        <form asp-action="ListadoPorMes" method="get">
+            <div class="form-group mb-3">
+                <label>Mes</label>
+                <input type="number"
+                       name="mes"
+                       value="@mes"
+                       min="1"
+                       max="12"
+                       class="form-control" />
+            </div>
+
+            <div class="form-group mb-3">
+                <label>Año</label>
+                <input type="number"
+                       name="anio"
+                       value="@anio"
+                       min="2000"
+                       class="form-control" />
+            </div>
+
+            <input type="submit" value="Buscar" class="btn btn-primary" />
+            <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Volver</a>
+        </form>
+    </div>
+</div>
+
+@if (Model != null && Model.Any())
+{
+    <div class="card">
+        <div class="card-header">
+            <h4>Préstamos encontrados</h4>
+        </div>
+
+        <div class="card-body">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Fecha inicio</th>
+                        <th>Fecha fin</th>
+                        <th>Estado</th>
+                        <th>Equipos</th>
+                        <th>Atrasado</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var prestamo in Model)
+                    {
+                        <tr>
+                            <td>@prestamo.Id</td>
+                            <td>@prestamo.FechaInicio.ToShortDateString()</td>
+                            <td>@prestamo.FechaFin.ToShortDateString()</td>
+                            <td>@prestamo.Estado</td>
+                            <td>@prestamo.Equipos</td>
+                            <td>
+                                @if (prestamo.EstaAtrasado)
+                                {
+                                    <span class="text-danger">Sí</span>
+                                }
+                                else
+                                {
+                                    <span>No</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

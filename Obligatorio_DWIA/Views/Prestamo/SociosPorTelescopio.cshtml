@@ -1,0 +1,107 @@
+@model IEnumerable<Obligatorio_DWIA.Models.DTOs.DTOsUsuario.DTOListadoSocioTelescopio>
+
+@{
+    ViewData["Title"] = "Socios por telescopio";
+
+    var telescopios = ViewBag.Telescopios as IEnumerable<Obligatorio_DWIA.Models.DTOs.DTOsEquipo.DTOListadoEquipo>;
+
+    int telescopioId = 0;
+
+    if (ViewBag.TelescopioId != null)
+    {
+        telescopioId = (int)ViewBag.TelescopioId;
+    }
+}
+
+<h1>Socios por telescopio</h1>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.Error
+    </div>
+}
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-info">
+        @ViewBag.Mensaje
+    </div>
+}
+
+<div class="card mb-4">
+    <div class="card-header">
+        <h4>Seleccionar telescopio</h4>
+    </div>
+
+    <div class="card-body">
+        <form asp-action="SociosPorTelescopio" method="get">
+            <div class="form-group mb-3">
+                <label>Telescopio</label>
+
+                <select name="telescopioId" class="form-control">
+                    <option value="0">Seleccione un telescopio</option>
+
+                    @if (telescopios != null)
+                    {
+                        foreach (var telescopio in telescopios)
+                        {
+                            if (telescopio.Id == telescopioId)
+                            {
+                                <option value="@telescopio.Id" selected>
+                                    @telescopio.Marca - @telescopio.Modelo
+                                </option>
+                            }
+                            else
+                            {
+                                <option value="@telescopio.Id">
+                                    @telescopio.Marca - @telescopio.Modelo
+                                </option>
+                            }
+                        }
+                    }
+                </select>
+            </div>
+
+            <input type="submit" value="Buscar" class="btn btn-primary" />
+
+            <a asp-controller="Home"
+                   asp-action="Index"
+                   class="btn btn-secondary">
+                Volver
+            </a>
+        </form>
+    </div>
+</div>
+
+@if (Model != null && Model.Any())
+{
+    <div class="card">
+        <div class="card-header">
+            <h4>Socios encontrados</h4>
+        </div>
+
+        <div class="card-body">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Nombre completo</th>
+                        <th>Email</th>
+                        <th>Teléfono</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var socio in Model)
+                    {
+                        <tr>
+                            <td>@socio.NombreCompleto</td>
+                            <td>@socio.Email</td>
+                            <td>@socio.Telefono</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
